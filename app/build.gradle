@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.vistaar.mobiletv'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.vistaar.mobiletv'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+}
+
+tasks.register('syncWebAssets', Sync) {
+    from(rootProject.file('index.html'))
+    from(rootProject.file('app.js'))
+    from(rootProject.file('styles.css'))
+    into(layout.projectDirectory.dir('src/main/assets'))
+}
+
+tasks.named('preBuild').configure {
+    dependsOn('syncWebAssets')
+}
