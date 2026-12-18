@@ -33,6 +33,11 @@ class SplashActivity : Activity() {
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
+        if (!packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)) {
+            startActivity(Intent(this, MobileActivity::class.java))
+            finish()
+            return
+        }
         Store.init(this)
         RemoteLog.installCrashHandler()
         val halo = View(this).apply {
