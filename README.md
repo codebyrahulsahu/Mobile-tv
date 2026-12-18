@@ -1,8 +1,8 @@
 # Vistaar
 
-Vistaar is an independent Android TV / Google TV client based on the open-source [fortysev-en/vistaar](https://github.com/fortysev-en/vistaar) project (MIT License). This repository now builds the native Kotlin Android app rather than packaging the static UI prototype in a WebView.
+Vistaar is an independent app based on the open-source [fortysev-en/vistaar](https://github.com/fortysev-en/vistaar) project (MIT License). The APK provides the native remote-friendly Android TV / Google TV app and a touch-first mobile UI. On a phone, it opens the mobile screens: Home, JioTV, TV, Guide, and More, with **one Guide tab**. Android TV keeps the native app and EPG.
 
-The app supports free live channels, Jio TV channels for an account you are entitled to use, channel search and favourites, a full-screen player, and an electronic programme guide with date selection and catch-up where available. The main header has **one Guide tab**; other Guide buttons are shortcuts into the same screen, not additional tabs.
+The mobile Guide includes date switching, show/channel search, live-now emphasis, reminders, and a watch preview. The Android TV app includes live channel browsing, search, favourites, playback, and a time-grid guide with catch-up where available. Free/Jio catalogue details shown in the mobile prototype are sample UI data; live playback and account-backed channels are provided by the native Android TV flow.
 
 Vistaar is unofficial and is not affiliated with or endorsed by Jio. Use only an account you are entitled to use. It does not bypass plan checks or DRM. Free channel streams come from third-party playlists and may be unavailable or region-restricted.
 
@@ -22,7 +22,7 @@ The **Build Android APK** workflow runs on pushes to `main` and `arena/**`, pull
 
 ## Source
 
-- Native Android application and tests: `app/`
-- Shared static UI prototype: `index.html`, `app.js`, `styles.css`
+- Native Android TV application and tests: `app/src/main/java/com/vistaar/tv/`
+- Touch-first mobile UI: `index.html`, `app.js`, `styles.css` (synced into the APK during build)
 - Android build workflow: `.github/workflows/android-apk.yml`
 - Upstream MIT licence notice: `LICENSE`

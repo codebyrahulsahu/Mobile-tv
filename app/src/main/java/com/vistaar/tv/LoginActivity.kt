@@ -409,5 +409,7 @@ class LoginActivity : Activity() {
 
     private fun openHome() {
         if (Store.loggedIn) { Store.freeOnly = false; Catalog.reset() } // check the channels again for this sign-in
-        startActivity(Intent(this, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)); finish() }
+        val destination = if (intent.getBooleanExtra("returnMobile", false)) MobileActivity::class.java else HomeActivity::class.java
+        startActivity(Intent(this, destination).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)); finish()
+    }
 }

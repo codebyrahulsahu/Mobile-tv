@@ -31,3 +31,14 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20231013")
 }
+
+tasks.register<Sync>("syncMobileWebAssets") {
+    from(rootProject.file("index.html"))
+    from(rootProject.file("app.js"))
+    from(rootProject.file("styles.css"))
+    into(layout.projectDirectory.dir("src/main/assets/mobile"))
+}
+
+tasks.named("preBuild") {
+    dependsOn("syncMobileWebAssets")
+}
