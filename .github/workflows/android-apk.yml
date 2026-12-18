@@ -30,20 +30,18 @@ jobs:
       - name: Configure the runner's preinstalled Android SDK
         run: |
           SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
-          test -d "$SDK_ROOT/platforms/android-35"
-          test -d "$SDK_ROOT/build-tools/35.0.0"
+          test -d "$SDK_ROOT/platforms/android-34"
+          test -d "$SDK_ROOT/build-tools/34.0.0"
           echo "sdk.dir=$SDK_ROOT" > local.properties
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "$SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
 
-      - name: Set up Gradle 8.13
+      - name: Set up Gradle caching
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.13'
 
-      - name: Build debug APK
-        run: gradle --no-daemon assembleDebug
+      - name: Run Android unit tests and build debug APK
+        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
 
       - name: Upload installable APK
         uses: actions/upload-artifact@v6
