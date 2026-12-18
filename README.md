@@ -1,6 +1,6 @@
 # Vistaar Mobile TV Guide
 
-A responsive, mobile-first Vistaar UI prototype focused on the TV Guide experience. The Guide stays in the bottom navigation alongside Home, JioTV, TV, and More.
+A responsive, mobile-first Vistaar UI prototype with a populated TV discovery experience and a time-wise TV Guide. The bottom navigation keeps Home, JioTV, TV, Guide, and More.
 
 ## Run locally
 
