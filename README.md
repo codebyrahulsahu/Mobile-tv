@@ -1,31 +1,28 @@
-# Vistaar Mobile TV Guide
+# Vistaar
 
-A responsive, mobile-first Vistaar UI prototype with a populated TV discovery experience and a time-wise TV Guide. The bottom navigation keeps Home, JioTV, TV, Guide, and More.
+Vistaar is an independent Android TV / Google TV client based on the open-source [fortysev-en/vistaar](https://github.com/fortysev-en/vistaar) project (MIT License). This repository now builds the native Kotlin Android app rather than packaging the static UI prototype in a WebView.
 
-## Run locally
+The app supports free live channels, Jio TV channels for an account you are entitled to use, channel search and favourites, a full-screen player, and an electronic programme guide with date selection and catch-up where available. The main header has **one Guide tab**; other Guide buttons are shortcuts into the same screen, not additional tabs.
 
-Open `index.html` in a browser, or serve the repository root with any static file server, for example:
+Vistaar is unofficial and is not affiliated with or endorsed by Jio. Use only an account you are entitled to use. It does not bypass plan checks or DRM. Free channel streams come from third-party playlists and may be unavailable or region-restricted.
+
+## Build and test
+
+Requirements: JDK 17, Android SDK platform 34, and Android build tools. Set `sdk.dir` in `local.properties`, or set `ANDROID_HOME` / `ANDROID_SDK_ROOT`.
 
 ```sh
-python3 -m http.server 8000 --bind 0.0.0.0
+./gradlew testDebugUnitTest assembleDebug
 ```
 
-## Guide interactions
+The installable debug APK is created at `app/build/outputs/apk/debug/app-debug.apk`.
 
-- Browse the seven-day schedule using the date selector.
-- Search by channel number, channel name, language, or show title.
-- Select the live Morning Headlines row to open the watch-player preview.
-- Set or remove reminders for upcoming programmes; reminder selections persist in local storage.
-- Use Live now to return to the current schedule and highlight the live programme.
+## GitHub Actions APK
 
-Programme listings are sample EPG data for the UI prototype.
+The **Build Android APK** workflow runs on pushes to `main` and `arena/**`, pull requests to `main`, and manual dispatch. It runs Android unit tests, builds the APK, and uploads it as the `vistaar-mobile-apk` artifact. Open the successful run under **Actions → Build Android APK** and download that artifact.
 
-## Android APK in GitHub Actions
+## Source
 
-A lightweight Android WebView shell packages the same offline web UI into an installable APK. Every push to `main` or an `arena/**` branch, pull request targeting `main`, and manual workflow run builds a debug APK.
-
-1. Open the repository's **Actions** tab and select **Build Android APK**.
-2. Open the successful run and download the **vistaar-mobile-apk** artifact.
-3. Extract `app-debug.apk` and install it on an Android device (allow installation from your file manager if prompted).
-
-For a local build with JDK 17, Android SDK platform 35, and Gradle 8.13 installed, run `gradle assembleDebug`. The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+- Native Android application and tests: `app/`
+- Shared static UI prototype: `index.html`, `app.js`, `styles.css`
+- Android build workflow: `.github/workflows/android-apk.yml`
+- Upstream MIT licence notice: `LICENSE`
